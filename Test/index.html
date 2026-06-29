@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HealthClick | Meteorite Knowledge Quiz</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #ffffff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c7a4d;
+      border-radius: 10px;
+    }
+
+    /* Navigation - consistent premium style */
+    nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
+      height: 80px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      background: rgba(10, 25, 20, 0.85);
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(102, 200, 140, 0.2);
+    }
+    body:has(header:out-of-view) nav {
+      background: rgba(8, 20, 16, 0.96);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    #logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #logo img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+    }
+    #logo h1 {
+      font-weight: 600;
+      font-size: 1.8rem;
+      color: white;
+      letter-spacing: -0.3px;
+    }
+    #logo b {
+      color: #66c88c;
+      font-weight: 700;
+    }
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    nav a {
+      text-decoration: none;
+      color: #f0f9f0;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: all 0.2s;
+      padding: 8px 0;
+      position: relative;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #66c88c;
+      transition: 0.25s;
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+    nav a:hover {
+      color: #66c88c;
+    }
+
+    /* Hero Header */
+    header {
+      height: 100vh;
+      width: 100%;
+      background: linear-gradient(125deg, rgba(0, 28, 22, 0.85), rgba(0, 20, 14, 0.92)), url('https://images.pexels.com/photos/87651/earth-blue-planet-globe-planet-87651.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    header p {
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 700;
+      max-width: 800px;
+      margin: 0 auto;
+      color: white;
+      line-height: 1.2;
+      text-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      padding: 0 20px;
+    }
+    header p b {
+      color: #66c88c;
+      background: linear-gradient(135deg, #66c88c, #3e9b6b);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: none;
+    }
+
+    /* Main quiz container */
+    #container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Menu Section */
+    .menu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      width: 100%;
+      max-width: 600px;
+      margin: 60px auto 0 auto;
+      padding: 40px 30px;
+      background: rgba(255,255,255,0.97);
+      border-radius: 48px;
+      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.2);
+      backdrop-filter: blur(2px);
+      animation: fadeSlideUp 0.6s ease;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    #title {
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1a3a2c, #2c7a4d);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .quiz-icon {
+      font-size: 4rem;
+      color: #2c7a4d;
+      background: #e9f7ef;
+      padding: 20px;
+      border-radius: 80px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      color: white;
+      padding: 14px 28px;
+      margin: 8px;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      font-size: 1.3rem;
+      font-weight: 600;
+      width: 260px;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .btn:hover {
+      transform: translateY(-5px);
+      filter: brightness(1.05);
+      box-shadow: 0 12px 22px -8px rgba(0,0,0,0.2);
+    }
+    .btn.easy {
+      background: linear-gradient(135deg, #1e4a76, #0f3b5e);
+    }
+    .btn.medium {
+      background: linear-gradient(135deg, #165235, #0f3d2a);
+    }
+    .btn.hard {
+      background: linear-gradient(135deg, #8b6b42, #6b4e2e);
+    }
+
+    /* Quiz Box */
+    #quiz {
+      max-width: 850px;
+      margin: 100px auto;
+      padding: 0 20px;
+      animation: fadeSlideUp 0.4s ease;
+    }
+    .question-box {
+      background: white;
+      font-size: 1.6rem;
+      font-weight: 600;
+      border-radius: 36px;
+      padding: 30px 28px;
+      margin: 20px auto;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+      border: 1px solid rgba(102,200,140,0.3);
+      color: #1e3a2c;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .progress {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+      color: #2c7a4d;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    #choices {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .choice {
+      background: #f8fbf9;
+      padding: 16px 22px;
+      border-radius: 60px;
+      cursor: pointer;
+      font-size: 1.05rem;
+      transition: all 0.2s;
+      border: 1px solid #deeae3;
+      color: #2a4236;
+      font-weight: 500;
+    }
+    .choice:hover {
+      background: #e6f3ec;
+      border-color: #66c88c;
+      transform: translateX(8px);
+    }
+
+    /* Result */
+    #result {
+      max-width: 550px;
+      margin: 120px auto;
+      padding: 45px 30px;
+      background: linear-gradient(135deg, #165235, #1d6b45);
+      border-radius: 48px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 30px 40px -15px rgba(0,0,0,0.2);
+      animation: fadeSlideUp 0.5s ease;
+    }
+    .result-score {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin: 20px 0;
+      background: rgba(255,255,255,0.2);
+      display: inline-block;
+      padding: 12px 32px;
+      border-radius: 80px;
+    }
+    .result-message {
+      font-size: 1.2rem;
+      margin-top: 20px;
+      opacity: 0.9;
+    }
+    .play-again {
+      background: white;
+      color: #165235;
+      border: none;
+      padding: 12px 32px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 40px;
+      margin-top: 30px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .play-again:hover {
+      transform: scale(1.02);
+      background: #e0f0e6;
+    }
+
+    /* Footer */
+    footer {
+      background: #0a1913;
+      color: #cdedd9;
+      text-align: center;
+      padding: 70px 20px;
+      margin-top: 60px;
+    }
+    footer i {
+      font-size: 2rem;
+      background: #2c7a4d;
+      width: 70px;
+      height: 70px;
+      line-height: 70px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      transition: 0.25s;
+      cursor: pointer;
+    }
+    footer i:hover {
+      background: white;
+      color: #2c7a4d;
+      transform: scale(1.05);
+    }
+    footer p {
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 650px) {
+      .question-box { font-size: 1.2rem; padding: 20px; }
+      .btn { width: 220px; font-size: 1.1rem; }
+      #title { font-size: 2.2rem; }
+      .choice { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+<div id="container">
+  <header>
+    <nav>
+      <div id="logo">
+        <img src="../images/logo.png" alt="HealthClick">
+        <h1>Health <b>Click.</b></h1>
+      </div>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../Diseasepage/index.html">Disease</a></li>
+        <li><a href="../Electronicpage/index.html">Electronics</a></li>
+        <li><a href="test.html">Test</a></li>
+      </ul>
+    </nav>
+    <p><b>TRANSFORMING</b><br>MEDICINE THROUGH TECHNOLOGY</p>
+  </header>
+
+  <!-- Quiz Menu -->
+  <div id="menu" class="menu">
+    <div class="quiz-icon"><i class="fas fa-brain"></i></div>
+    <h1 id="title">Challenge</h1>
+    <button class="btn easy" onclick="startQuiz('easy')">🌱 Easy Mode</button>
+    <button class="btn medium" onclick="startQuiz('medium')">⚡ Medium Mode</button>
+    <button class="btn hard" onclick="startQuiz('hard')">🔥 Hard Mode</button>
+  </div>
+
+  <!-- Quiz Area -->
+  <div id="quiz" class="hidden">
+    <div class="progress" id="quiz-progress">Question 1 / 5</div>
+    <div id="question-container" class="question-box"></div>
+    <div id="choices"></div>
+  </div>
+
+  <!-- Result Area -->
+  <div id="result" class="hidden"></div>
+
+  <footer>
+    <i class="fa-solid fa-envelope"></i>
+    <p>healthclick@medtech.com</p>
+    <p style="font-size: 0.8rem; margin-top: 20px; opacity: 0.6;">© 2026 HealthClick — explore the cosmos of knowledge</p>
+  </footer>
+</div>
+
+<script>
+  // ---------- QUESTIONS ----------
+  const questions = {
+    easy: [
+      { q: "🌍 What do we call a space object before it enters Earth’s atmosphere?", choices: ["Meteor", "Meteoroid", "Meteorite", "Asteroid"], correct: 1 },
+      { q: "🪨 Which type of meteorite makes up about 90% of all meteorites found on Earth?", choices: ["Stony", "Iron", "Stony-Iron", "Carbonaceous"], correct: 0 },
+      { q: "✨ What do we see when a meteoroid burns in the atmosphere?", choices: ["Shooting star (Meteor)", "Meteorite", "Asteroid", "Comet"], correct: 0 },
+      { q: "📸 Which guideline is recommended if you see a meteorite fall?", choices: ["Break a piece to check its minerals", "Touch it quickly before it cools", "Take a safe photo and inform authorities", "Keep it as a personal souvenir"], correct: 2 },
+      { q: "🇷🇺 Which famous meteorite event occurred in Russia in 2013?", choices: ["Tunguska", "Chelyabinsk", "Chicxulub", "Peekskill"], correct: 1 }
+    ],
+    medium: [
+      { q: "🔬 Why are chondrite meteorites important?", choices: ["They are the rarest type", "They contain volcanic textures", "They have ancient grains (chondrules) from the early solar system"], correct: 2 },
+      { q: "💥 Why did the Chelyabinsk meteor cause so many injuries without leaving a crater?", choices: ["It exploded in the atmosphere, breaking windows", "It released toxic gases near the ground", "It struck a river and caused flooding"], correct: 0 },
+      { q: "🛰️ What made the 2008 TC3 event scientifically significant?", choices: ["First meteorite ever found in Africa", "First meteorite to strike a car", "First asteroid ever detected in space before impact"], correct: 2 },
+      { q: "⚙️ What is the main composition of iron meteorites?", choices: ["Rock and olivine crystals", "Iron and nickel", "Silicate minerals"], correct: 1 },
+      { q: "📹 Why is the Peekskill meteorite (1992) unusual?", choices: ["It was filmed from many angles before hitting a car", "It caused a massive crater in Arizona", "It contained traces of organic life"], correct: 0 }
+    ],
+    hard: [
+      { q: "🦖 Which event is linked to global climate disruption and a mass extinction?", choices: ["Chicxulub (66 million years ago)", "Chelyabinsk (2013)", "Tunguska (1908)"], correct: 0 },
+      { q: "🔩 What distinguishes stony-iron meteorites from pure iron meteorites?", choices: ["They have a balanced mixture of rock and metal", "They contain a higher percentage of pure nickel", "They usually come from the Moon or Mars"], correct: 0 },
+      { q: "🧲 If people notice unusual soil colors and GPS malfunctions after a bright meteor, what should they infer?", choices: ["A meteor event disturbed the environment", "A solar flare is affecting the area", "The devices are faulty"], correct: 0 },
+      { q: "⚠️ Why do scientists discourage keeping meteorite fragments as souvenirs?", choices: ["They may carry unknown risks and need proper analysis", "They are too fragile to move", "They may be radioactive"], correct: 0 },
+      { q: "📜 What is one major reason meteorites are important for science?", choices: ["They provide evidence of early solar system history", "They are valuable for jewelry", "They show signs of recent volcanic eruptions"], correct: 0 }
+    ]
+  };
+
+  let currentLevelArray = [];
+  let currentQuestionIndex = 0;
+  let score = 0;
+
+  // DOM elements
+  const menuDiv = document.getElementById('menu');
+  const quizDiv = document.getElementById('quiz');
+  const resultDiv = document.getElementById('result');
+  const titleEl = document.getElementById('title');
+  const progressSpan = document.getElementById('quiz-progress');
+  const questionContainer = document.getElementById('question-container');
+  const choicesDiv = document.getElementById('choices');
+
+  function startQuiz(level) {
+    currentLevelArray = [...questions[level]];
+    currentQuestionIndex = 0;
+    score = 0;
+
+    // Hide menu, show quiz
+    menuDiv.classList.add('hidden');
+    quizDiv.classList.remove('hidden');
+    resultDiv.classList.add('hidden');
+    
+    showQuestion();
+  }
+
+  function showQuestion() {
+    if (!currentLevelArray.length || currentQuestionIndex >= currentLevelArray.length) return;
+    
+    const qObj = currentLevelArray[currentQuestionIndex];
+    questionContainer.innerText = qObj.q;
+    
+    // Update progress
+    progressSpan.innerText = `Question ${currentQuestionIndex + 1} / ${currentLevelArray.length}`;
+    
+    // Render choices
+    choicesDiv.innerHTML = '';
+    qObj.choices.forEach((choice, idx) => {
+      const choiceDiv = document.createElement('div');
+      choiceDiv.classList.add('choice');
+      choiceDiv.innerText = choice;
+      choiceDiv.onclick = () => checkAnswer(idx);
+      choicesDiv.appendChild(choiceDiv);
+    });
+  }
+
+  function checkAnswer(selectedIdx) {
+    const currentQ = currentLevelArray[currentQuestionIndex];
+    if (selectedIdx === currentQ.correct) {
+      score++;
+    }
+    currentQuestionIndex++;
+    
+    if (currentQuestionIndex < currentLevelArray.length) {
+      showQuestion();
+    } else {
+      endQuiz();
+    }
+  }
+
+  function endQuiz() {
+    quizDiv.classList.add('hidden');
+    resultDiv.classList.remove('hidden');
+    
+    const total = currentLevelArray.length;
+    const percent = Math.round((score / total) * 100);
+    let feedback = '';
+    if (percent === 100) feedback = '🌟 Perfect! Meteorite Master!';
+    else if (percent >= 80) feedback = '🚀 Excellent knowledge!';
+    else if (percent >= 60) feedback = '📚 Good! Keep exploring space rocks.';
+    else feedback = '💪 Keep learning — every rock tells a story!';
+    
+    resultDiv.innerHTML = `
+      <div style="text-align:center;">
+        <i class="fas fa-star-of-life" style="font-size:3rem; color:#FFD966;"></i>
+        <div class="result-score">${score} / ${total}</div>
+        <div style="font-size:1.5rem; font-weight:600;">${percent}%</div>
+        <div class="result-message">${feedback}</div>
+        <button class="play-again" onclick="resetToMenu()">📖 Play Again</button>
+      </div>
+    `;
+  }
+
+  function resetToMenu() {
+    // Reset everything and show menu
+    menuDiv.classList.remove('hidden');
+    quizDiv.classList.add('hidden');
+    resultDiv.classList.add('hidden');
+    currentLevelArray = [];
+    currentQuestionIndex = 0;
+    score = 0;
+  }
+
+  // attach reset globally
+  window.resetToMenu = resetToMenu;
+  window.startQuiz = startQuiz;
+
+    // Smooth scroll for navigation links (optional)
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+                else if(targetId && targetId !== '#') {
+                    const element = document.querySelector(targetId);
+                    if(element) {
+                        e.preventDefault();
+                        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // Sticky nav transition enhancement
+        const navBar = document.querySelector('nav');
+        const hero = document.querySelector('header');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    document.body.classList.add('scrolled');
+                } else {
+                    document.body.classList.remove('scrolled');
+                }
+            });
+        }, { threshold: 0.1 });
+        if(hero) observer.observe(hero);
+
+  // subtle hero parallax
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const headerText = document.querySelector('header p');
+    if(headerText && scrolled < window.innerHeight) {
+      headerText.style.transform = `translateY(${scrolled * 0.15}px)`;
+      headerText.style.opacity = 1 - (scrolled * 0.002);
+    }
+  });
+
+  // dynamic footer year
+  const yearSpan = document.querySelector('footer p:last-child');
+  if(yearSpan) {
+    const year = new Date().getFullYear();
+    yearSpan.innerHTML = `© ${year} HealthClick — explore the cosmos of knowledge`;
+  }
+</script>
+</body>
+</html>

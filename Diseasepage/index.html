@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>HealthClick | Disease Intelligence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0f3f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2c7a4d;
+            border-radius: 10px;
+        }
+
+         /* navigation */
+        nav {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            height: 80px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            background: rgba(10, 25, 20, 0.85);
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(102, 200, 140, 0.2);
+        }
+        body:has(header:out-of-view) nav {
+            background: rgba(8, 20, 16, 0.95);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        #logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        #logo img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+        }
+        #logo h1 {
+            font-weight: 600;
+            font-size: 1.8rem;
+            color: white;
+            letter-spacing: -0.3px;
+        }
+        #logo b {
+            color: #66c88c;
+            font-weight: 700;
+        }
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        nav a {
+            text-decoration: none;
+            color: #f0f9f0;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.2s;
+            padding: 8px 0;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: #66c88c;
+            transition: 0.25s;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        nav a:hover {
+            color: #66c88c;
+        }
+
+        /* Hero Header */
+        header {
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(125deg, rgba(0, 30, 22, 0.82), rgba(0, 20, 15, 0.88)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        header p {
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            font-weight: 700;
+            max-width: 900px;
+            margin: 0 auto;
+            color: white;
+            line-height: 1.2;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            padding: 0 20px;
+        }
+        header p b {
+            color: #66c88c;
+            background: linear-gradient(135deg, #66c88c, #3e9b6b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: none;
+        }
+
+        /* Feature highlight card (section 2 card) */
+        #feature-card {
+            max-width: 550px;
+            margin: -80px auto 60px auto;
+            background: white;
+            border-radius: 40px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 30px 40px -20px rgba(0,0,0,0.2);
+            border: 1px solid rgba(102,200,140,0.35);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            z-index: 10;
+        }
+        #feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 40px 45px -18px rgba(0,0,0,0.25);
+        }
+        #feature-card i {
+            font-size: 3rem;
+            background: #e9f7ef;
+            padding: 20px;
+            border-radius: 60px;
+            color: #2c7a4d;
+            margin-bottom: 20px;
+        }
+        #feature-card h2 {
+            font-size: 2rem;
+            color: #1a3a2c;
+            margin-bottom: 15px;
+        }
+        #feature-card p {
+            color: #5a6e64;
+            line-height: 1.5;
+            font-size: 1rem;
+        }
+
+        /* Main section - mental fatigue */
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            padding: 60px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        main img {
+            max-width: 450px;
+            width: 100%;
+            border-radius: 38px;
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        main img:hover {
+            transform: scale(1.02);
+        }
+        main div {
+            flex: 1;
+            min-width: 280px;
+        }
+        main h2 {
+            color: #2c7a4d;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        main h3 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin: 15px 0 25px;
+            background: linear-gradient(135deg, #1e2f28, #2c7a4d);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        main p {
+            color: #4b5b53;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* diseases we discover section */
+        #diseases {
+            background: linear-gradient(120deg, #1a573f, #0e3829);
+            margin: 70px 0 0;
+            padding: 80px 5%;
+            color: white;
+        }
+        #diseases h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 60px;
+            letter-spacing: -0.3px;
+            color: white;
+        }
+        #symptoms-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .symptom-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .numbers-col {
+            flex: 1;
+            min-width: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+        .num-badge {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            font-weight: 700;
+            border: 2px solid #66c88c;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .num-badge:hover {
+            background: #66c88c;
+            color: #1a3a2c;
+            transform: scale(1.05);
+        }
+        .line-connector {
+            width: 2px;
+            height: 40px;
+            background: #66c88c;
+            opacity: 0.6;
+        }
+        .symptom-names {
+            margin-top: 20px;
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 120px;
+            
+        }
+        .symptom-name {
+            font-size: 1.4rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            border-left: 4px solid #66c88c;
+            padding-left: 20px;
+        }
+        .symptom-details {
+            flex: 3;
+            display: flex;
+            flex-direction: column;
+            gap: 70px;
+        }
+        .detail-text {
+            background: rgba(255,255,255,0.08);
+            padding: 16px 20px;
+            border-radius: 28px;
+            backdrop-filter: blur(2px);
+            font-size: 0.95rem;
+            line-height: 1.45;
+        }
+        @media (max-width: 850px) {
+            .symptom-row { flex-direction: column; }
+            .numbers-col { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .line-connector { width: 30px; height: 2px; }
+            .symptom-names, .symptom-details { gap: 20px; }
+        }
+
+        /* Causes Section */
+        #sec2 {
+            padding: 90px 5%;
+            background: #fcfef9;
+            text-align: center;
+        }
+        #sec2 h2 {
+            color: #2c7a4d;
+            font-size: 2rem;
+            margin-bottom: 55px;
+            font-weight: 600;
+        }
+        #causes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .cause-card {
+            background: white;
+            border-radius: 32px;
+            width: 320px;
+            padding: 2rem 1.5rem;
+            transition: all 0.25s;
+            box-shadow: 0 12px 25px -10px rgba(0,0,0,0.08);
+            border: 1px solid #deede4;
+            text-align: left;
+        }
+        .cause-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 30px -12px rgba(0,0,0,0.15);
+            border-color: #66c88c;
+        }
+        .cause-card h3 {
+            font-size: 1.8rem;
+            color: #1f4937;
+            margin-bottom: 20px;
+        }
+        .cause-card p {
+            color: #5f7368;
+            line-height: 1.6;
+        }
+        .mid-accent {
+            background: #eef7f0;
+            border-left: 5px solid #66c88c;
+        }
+
+        /* Effects sections (repeating) */
+        .effect-block {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            padding: 70px 5%;
+            background: white;
+            border-bottom: 1px solid #e2f0e6;
+        }
+        .effect-block:nth-child(even) {
+            background: #fafef9;
+        }
+        .effect-text {
+            flex: 1;
+            min-width: 280px;
+            padding: 20px;
+        }
+        .effect-text h2 {
+            color: #2c7a4d;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+        .effect-text h3 {
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #1b362b;
+        }
+        .effect-text p {
+            color: #556b60;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+        .effect-img {
+            flex: 1;
+            max-width: 450px;
+            border-radius: 42px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .effect-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: 0.4s;
+        }
+        .effect-img:hover img {
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a1913;
+            color: #cdedd9;
+            text-align: center;
+            padding: 70px 20px;
+        }
+        footer i {
+            font-size: 2rem;
+            background: #2c7a4d;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            transition: 0.25s;
+            cursor: pointer;
+            padding-top: 20px;
+        }
+        footer i:hover {
+            background: white;
+            color: #2c7a4d;
+            transform: scale(1.05);
+        }
+        footer p {
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(18px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up {
+            animation: fadeUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <header>
+            <nav>
+                <div id="logo">
+                    <img src="../images/logo.png" alt="HealthClick">
+                    <h1>Health <b>Click.</b></h1>
+                </div>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="index.html">Disease</a></li>
+                    <li><a href="../Electronicpage/index.html">Electronics</a></li>
+                    <li><a href="../Test/index.html">Test</a></li>
+                </ul>
+            </nav>
+            <p><b>TRANSFORMING</b><br>MEDICINE THROUGH TECHNOLOGY</p>
+        </header>
+
+        <div id="feature-card">
+            <i class="fas fa-brain"></i>
+            <h2>Neurological Insights</h2>
+            <p>Advanced analytics decoding mental fatigue and cognitive patterns to empower early intervention and personalized care.</p>
+        </div>
+
+        <main>
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Brain fatigue analysis">
+            <div>
+                <h2>Mental Fatigue</h2>
+                <h3>WHAT IS IT?</h3>
+                <p>Mental fatigue is a psychobiological state induced by prolonged cognitive activity, leading to reduced alertness, slower reaction times, and diminished problem-solving ability. HealthClick’s AI-driven models identify early markers from EEG, heart rate variability, and task performance patterns.</p>
+                <p style="margin-top: 20px;">Our platform delivers real-time fatigue scores and actionable recommendations to help professionals, students, and healthcare providers maintain peak mental performance.</p>
+            </div>
+        </main>
+
+        <section id="diseases">
+            <h2>Diseases we discover</h2>
+            <div id="symptoms-container">
+                <div class="symptom-row">
+                    <div class="numbers-col">
+                        <div class="num-badge">1</div>
+                        <div class="line-connector"></div>
+                        <div class="num-badge">2</div>
+                        <div class="line-connector"></div>
+                        <div class="num-badge">3</div>
+                        <div class="line-connector"></div>
+                        <div class="num-badge">4</div>
+                        <div class="line-connector"></div>
+                        <div class="num-badge">5</div>
+                    </div>
+                    <div class="symptom-names">
+                        <div class="symptom-name">🌡️ Temperature</div>
+                        <div class="symptom-name">❤️ Heart pulse</div>
+                        <div class="symptom-name">💨 Oxygen saturation</div>
+                        <div class="symptom-name">💧 Sweat glands activity</div>
+                        <div class="symptom-name">👁️ Pupil dilation</div>
+                    </div>
+                    <div class="symptom-details">
+                        <div class="detail-text">Subtle fluctuations in basal temperature indicate inflammatory or infectious processes — AI identifies abnormal patterns hours before clinical symptoms.</div>
+                        <div class="detail-text">Heart rate variability (HRV) reveals autonomic nervous system imbalance, a precursor to anxiety, burnout, and cardiovascular risks.</div>
+                        <div class="detail-text">Low SpO₂ levels detected via smart wearables can signal respiratory distress or sleep apnea, enabling early telemedicine alerts.</div>
+                        <div class="detail-text">Galvanic skin response measures stress & neurological disorders – crucial for detecting dysautonomia or panic attacks.</div>
+                        <div class="detail-text">Pupillometry tracks cognitive load and neurological decline; our computer vision tools analyze pupil dynamics for concussion or ADHD screening.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec2">
+            <h2>Underlying Causes</h2>
+            <div id="causes">
+                <div class="cause-card">
+                    <h3>🧬 Genetic Predisposition</h3>
+                    <p>Certain gene variants increase susceptibility to neurodegenerative conditions. Our genomic screening identifies risk markers for Alzheimer's, Parkinson's, and autoimmune neurology.</p>
+                </div>
+                <div class="cause-card mid-accent">
+                    <h3>⚡ Chronic Stress</h3>
+                    <p>Prolonged psychological stress dysregulates the HPA axis, leading to brain fog, memory issues, and mood disorders. Real-time cortisol monitoring helps break the cycle.</p>
+                </div>
+                <div class="cause-card">
+                    <h3>🌙 Sleep Deprivation</h3>
+                    <p>Disrupted circadian rhythms impair glymphatic clearance, accelerating cognitive fatigue. Our sleep analytics provide personalized recovery schedules.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="effect-block">
+            <div class="effect-text">
+                <h2>Effects on daily life</h2>
+                <h3>POOR WORK PERFORMANCE</h3>
+                <p>Chronic mental fatigue reduces focus, creativity, and decision-making speed. In clinical environments, it increases error rates by up to 45%. HealthClick’s performance tracking dashboard helps HR and medical teams optimize shift schedules and task loads.</p>
+            </div>
+            <div class="effect-img">
+                <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1567&q=80" alt="work performance decline">
+            </div>
+        </section>
+        <section class="effect-block">
+            <div class="effect-img">
+                <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="medical mistakes">
+            </div>
+            <div class="effect-text">
+                <h2>Effects on daily life</h2>
+                <h3>INCREASED RISK OF MISTAKES</h3>
+                <p>Medical professionals, pilots, and drivers experience a 3x higher likelihood of critical errors when fatigued. Our fatigue monitoring system integrates with wearables and provides real-time alerts, reducing preventable incidents by up to 60%.</p>
+            </div>
+        </section>
+        <section class="effect-block">
+            <div class="effect-text">
+                <h2>Effects on daily life</h2>
+                <h3>REDUCED ABILITY TO LEARN SKILLS</h3>
+                <p>Neuroplasticity declines under persistent mental exhaustion, making it harder to acquire new knowledge or recover from injuries. Our cognitive training modules, powered by adaptive algorithms, accelerate skill retention by 34%.</p>
+            </div>
+            <div class="effect-img">
+                <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="learning difficulty">
+            </div>
+        </section>
+
+        <footer>
+            <i class="fa-solid fa-envelope"></i>
+            <p>healthclick@medtech.com</p>
+            <p style="font-size: 0.8rem; margin-top: 20px; opacity: 0.6;">© 2026 HealthClick — precision neurology & digital health</p>
+        </footer>
+    </div>
+
+    <script>
+         // Smooth scroll for navigation links (optional)
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+                else if(targetId && targetId !== '#') {
+                    const element = document.querySelector(targetId);
+                    if(element) {
+                        e.preventDefault();
+                        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // Sticky nav transition enhancement
+        const navBar = document.querySelector('nav');
+        const hero = document.querySelector('header');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    document.body.classList.add('scrolled');
+                } else {
+                    document.body.classList.remove('scrolled');
+                }
+            });
+        }, { threshold: 0.1 });
+        if(hero) observer.observe(hero);
+        
+        // Interactive number badges with tooltip-like detail highlight
+        const badges = document.querySelectorAll('.num-badge');
+        const detailItems = document.querySelectorAll('.detail-text');
+        badges.forEach((badge, idx) => {
+            badge.addEventListener('click', () => {
+                if(detailItems[idx]) {
+                    detailItems[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    detailItems[idx].style.transition = '0.2s';
+                    detailItems[idx].style.backgroundColor = 'rgba(102,200,140,0.25)';
+                    setTimeout(() => {
+                        detailItems[idx].style.backgroundColor = '';
+                    }, 800);
+                }
+            });
+        });
+
+        // Fade-up on scroll
+        const fadeElements = document.querySelectorAll('.cause-card, .effect-block, main, #feature-card');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('fade-up');
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+        fadeElements.forEach(el => fadeObserver.observe(el));
+
+        // dynamic footer year
+        const footerPara = document.querySelector('footer p:last-child');
+        if(footerPara) {
+            const year = new Date().getFullYear();
+            footerPara.innerHTML = `© ${year} HealthClick — precision neurology & digital health`;
+        }
+
+        // subtle hero parallax
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const headerText = document.querySelector('header p');
+            if(headerText && scrolled < window.innerHeight) {
+                headerText.style.transform = `translateY(${scrolled * 0.15}px)`;
+                headerText.style.opacity = 1 - (scrolled * 0.002);
+            }
+        });
+    </script>
+</body>
+</html>

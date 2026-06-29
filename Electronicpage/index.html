@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>HealthClick | MedTech Electronics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica Neue, sans-serif;
+            background: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2c7a4d;
+            border-radius: 10px;
+        }
+
+        /* Navigation - consistent premium style */
+        nav {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            height: 80px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            background: rgba(10, 25, 20, 0.85);
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(102, 200, 140, 0.2);
+        }
+        body:has(header:out-of-view) nav {
+            background: rgba(8, 20, 16, 0.96);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        #logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        #logo img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+        }
+        #logo h1 {
+            font-weight: 600;
+            font-size: 1.8rem;
+            color: white;
+            letter-spacing: -0.3px;
+        }
+        #logo b {
+            color: #66c88c;
+            font-weight: 700;
+        }
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        nav a {
+            text-decoration: none;
+            color: #f0f9f0;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.2s;
+            padding: 8px 0;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: #66c88c;
+            transition: 0.25s;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        nav a:hover {
+            color: #66c88c;
+        }
+
+        /* Hero Header */
+        header {
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(125deg, rgba(0, 28, 22, 0.8), rgba(0, 20, 14, 0.88)), url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        header p {
+            font-size: clamp(2.3rem, 7vw, 4.5rem);
+            font-weight: 700;
+            max-width: 900px;
+            margin: 0 auto;
+            color: white;
+            line-height: 1.2;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            padding: 0 20px;
+        }
+        header p b {
+            color: #66c88c;
+            background: linear-gradient(135deg, #66c88c, #3e9b6b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: none;
+        }
+
+        /* Devices Section */
+        #sec1 {
+            padding: 100px 5%;
+            text-align: center;
+            background: #fefefb;
+        }
+        #sec1 h2 {
+            color: #2c7a4d;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        #sec1 > p {
+            max-width: 750px;
+            margin: 0 auto 60px auto;
+            color: #5b6f64;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        #electronics {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .device-column {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            flex: 1;
+            min-width: 300px;
+        }
+        .device-card {
+            position: relative;
+            border-radius: 36px;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .device-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 35px -14px rgba(0,0,0,0.2);
+        }
+        .device-overlay {
+            background: linear-gradient(135deg, rgba(23, 65, 46, 0.92), rgba(14, 48, 34, 0.95));
+            backdrop-filter: blur(2px);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            height: 100%;
+            min-height: 280px;
+            transition: all 0.35s;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        .device-card:hover .device-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .device-overlay h3 {
+            font-size: 1.9rem;
+            color: white;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .device-overlay p {
+            color: #e2f0e6;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+        /* specific heights to keep consistent with original layout feel */
+        .tall-card {
+            min-height: 380px;
+        }
+        .medium-card {
+            min-height: 300px;
+        }
+        .compact-card {
+            min-height: 260px;
+        }
+        .device-card {
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* How it works section */
+        #sec2 {
+            padding: 90px 5%;
+            background: linear-gradient(145deg, #f8faf7, #ffffff);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+        .info-panel {
+            flex: 1.2;
+            min-width: 280px;
+            padding: 20px;
+        }
+        .info-panel h2 {
+            color: #2c7a4d;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+        .info-panel h3 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #1f3b2f;
+        }
+        .info-panel p {
+            color: #597063;
+            line-height: 1.7;
+            font-size: 1.05rem;
+            max-width: 500px;
+        }
+        .steps-container {
+            flex: 2;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .step-card {
+            background: white;
+            border-radius: 32px;
+            width: 240px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+            transition: all 0.25s;
+            border: 1px solid #e2ede6;
+        }
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 35px -15px rgba(0,0,0,0.15);
+            border-color: #66c88c;
+        }
+        .step-number {
+            width: 55px;
+            height: 55px;
+            background: #eef7ef;
+            color: #2c7a4d;
+            font-size: 1.8rem;
+            font-weight: 700;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            border: 1px solid #c8e0d2;
+        }
+        .step-card h4 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 15px 0 10px;
+            color: #1c3d2f;
+        }
+        .step-img {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 28px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 12px 18px -8px rgba(0,0,0,0.1);
+        }
+        .step-card h5 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #6b8577;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a1913;
+            color: #cdedd9;
+            text-align: center;
+            padding: 70px 20px;
+        }
+        footer i {
+            font-size: 2rem;
+            background: #2c7a4d;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            transition: 0.25s;
+            cursor: pointer;
+            padding-top: 20px;
+        }
+        footer i:hover {
+            background: white;
+            color: #2c7a4d;
+            transform: scale(1.05);
+        }
+        footer p {
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.6s forwards;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+
+        @media (max-width: 950px) {
+            .steps-container { width: 100%; }
+            .device-column { min-width: 260px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <header>
+            <nav>
+                <div id="logo">
+                    <img src="../images/logo.png" alt="HealthClick">
+                    <h1>Health <b>Click.</b></h1>
+                </div>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../Diseasepage/index.html">Disease</a></li>
+                    <li><a href="index.html">Electronics</a></li>
+                    <li><a href="../Test/index.html">Test</a></li>
+                </ul>
+            </nav>
+            <p><b>TRANSFORMING</b><br>MEDICINE THROUGH TECHNOLOGY</p>
+        </header>
+
+        <section id="sec1">
+            <h2>Medical Electronics</h2>
+            <p>Cutting-edge diagnostic and monitoring devices that redefine patient care. From AI-powered wearables to smart imaging systems — built for accuracy, speed, and seamless integration.</p>
+            <div id="electronics">
+                <!-- column 1 -->
+                <div class="device-column">
+                    <div class="device-card tall-card" style="background-image: url('https://images.pexels.com/photos/236380/pexels-photo-236380.jpeg');">
+                        <div class="device-overlay">
+                            <h3>Smart ECG Monitor</h3>
+                            <p>Continuous 12-lead ECG with real-time arrhythmia detection. AI-enhanced analysis sends alerts directly to physicians.</p>
+                        </div>
+                    </div>
+                    <div class="device-card medium-card" style="background-image: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');">
+                        <div class="device-overlay">
+                            <h3>Neural Helmet</h3>
+                            <p>EEG-based brain mapping for early detection of cognitive decline. Non-invasive and clinically validated.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- column 2 -->
+                <div class="device-column">
+                    <div class="device-card compact-card" style="background-image: url('https://images.pexels.com/photos/4031821/pexels-photo-4031821.jpeg');">
+                        <div class="device-overlay">
+                            <h3>Wearable Patch</h3>
+                            <p>Tracks temperature, HRV, and oxygen saturation. 7-day battery life with secure cloud sync.</p>
+                        </div>
+                    </div>
+                    <div class="device-card tall-card" style="background-image: url('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');">
+                        <div class="device-overlay">
+                            <h3>Portable Ultrasound</h3>
+                            <p>Handheld, wireless probe with AI-assisted image interpretation for emergency and rural medicine.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- column 3 -->
+                <div class="device-column">
+                    <div class="device-card medium-card" style="background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=1480&q=80');">
+                        <div class="device-overlay">
+                            <h3>Smart Glucometer</h3>
+                            <p>Painless laser-based glucose monitoring with predictive hypoglycemia alerts. Companion app included.</p>
+                        </div>
+                    </div>
+                    <div class="device-card compact-card" style="background-image: url('https://images.pexels.com/photos/4386467/pexels-photo-4386467.jpeg');">
+                        <div class="device-overlay">
+                            <h3>Respiratory Analyzer</h3>
+                            <p>Measures lung capacity, detects early COPD and asthma patterns via spirometry and AI metrics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec2">
+            <div class="info-panel">
+                <h2>Usage & integration</h2>
+                <h3>HOW DOES IT WORK?</h3>
+                <p>Our ecosystem combines medical-grade sensors with edge AI. Devices sync via Bluetooth / 5G to HealthClick cloud, where machine learning models transform raw data into clinical insights — accessible via dashboard or mobile app.</p>
+                <p style="margin-top: 20px; font-size: 0.9rem; border-left: 3px solid #66c88c; padding-left: 18px;">✔ FDA/CE certified modules &nbsp; ✔ HL7/FHIR ready</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h4>Connect Device</h4>
+                    <img class="step-img" src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="step1">
+                    <h5>Pair with smartphone or clinic hub. Automatic device recognition.</h5>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h4>Capture Data</h4>
+                    <img class="step-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="step2">
+                    <h5>Real-time vitals & biomarker streaming, encrypted end-to-end.</h5>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h4>AI Analysis</h4>
+                    <img class="step-img" src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="step3">
+                    <h5>Predictive algorithms generate risk scores & actionable recommendations.</h5>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <i class="fa-solid fa-envelope"></i>
+            <p>healthclick@medtech.com</p>
+            <p style="font-size: 0.8rem; margin-top: 20px; opacity: 0.6;">© 2026 HealthClick — innovation powered by medical electronics</p>
+        </footer>
+    </div>
+
+    <script>
+         // Smooth scroll for navigation links (optional)
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+                else if(targetId && targetId !== '#') {
+                    const element = document.querySelector(targetId);
+                    if(element) {
+                        e.preventDefault();
+                        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // Sticky nav transition enhancement
+        const navBar = document.querySelector('nav');
+        const hero = document.querySelector('header');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    document.body.classList.add('scrolled');
+                } else {
+                    document.body.classList.remove('scrolled');
+                }
+            });
+        }, { threshold: 0.1 });
+        if(hero) observer.observe(hero);
+
+        // fade-up on scroll
+        const fadeItems = document.querySelectorAll('.device-card, .info-panel, .step-card');
+        const appearObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('fade-up');
+                    appearObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
+        fadeItems.forEach(item => appearObserver.observe(item));
+
+        // add slight parallax effect on hero text
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const headerText = document.querySelector('header p');
+            if(headerText && scrolled < window.innerHeight) {
+                headerText.style.transform = `translateY(${scrolled * 0.15}px)`;
+                headerText.style.opacity = 1 - (scrolled * 0.002);
+            }
+        });
+
+        // dynamic footer year
+        const footerDate = document.querySelector('footer p:last-child');
+        if(footerDate) {
+            const year = new Date().getFullYear();
+            footerDate.innerHTML = `© ${year} HealthClick — innovation powered by medical electronics`;
+        }
+    </script>
+</body>
+</html>

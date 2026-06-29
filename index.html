@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>HealthClick | Transforming Medicine Through Technology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2c7a4d;
+            border-radius: 10px;
+        }
+
+        /* navigation */
+        nav {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            height: 80px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            background: rgba(10, 25, 20, 0.85);
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(102, 200, 140, 0.2);
+        }
+        body:has(header:out-of-view) nav {
+            background: rgba(8, 20, 16, 0.95);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        #logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        #logo img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+        }
+        #logo h1 {
+            font-weight: 600;
+            font-size: 1.8rem;
+            color: white;
+            letter-spacing: -0.3px;
+        }
+        #logo b {
+            color: #66c88c;
+            font-weight: 700;
+        }
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        nav a {
+            text-decoration: none;
+            color: #f0f9f0;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.2s;
+            padding: 8px 0;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: #66c88c;
+            transition: 0.25s;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        nav a:hover {
+            color: #66c88c;
+        }
+
+        /* Hero header */
+        header {
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(0,30,20,0.75), rgba(0,20,15,0.85)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        header p {
+            font-size: clamp(2.8rem, 8vw, 5rem);
+            font-weight: 700;
+            width: 90%;
+            max-width: 800px;
+            margin-left: 8%;
+            color: white;
+            line-height: 1.2;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            letter-spacing: -0.02em;
+        }
+        header p b {
+            color: #66c88c;
+            font-weight: 800;
+            background: linear-gradient(135deg, #66c88c, #3e9b6b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: none;
+        }
+
+        /* Floating boxes */
+        #boxes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1300px;
+            margin: -100px auto 60px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+        .card-box {
+            background: white;
+            border-radius: 32px;
+            width: 320px;
+            padding: 2rem 1.8rem;
+            text-align: center;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            border: 1px solid rgba(102,200,140,0.25);
+        }
+        .card-box i {
+            font-size: 3rem;
+            color: #2c7a4d;
+            margin-bottom: 1.5rem;
+            background: #e9f7ef;
+            padding: 18px;
+            border-radius: 60px;
+            transition: 0.2s;
+        }
+        .card-box h2 {
+            font-size: 1.7rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #1a2e24;
+        }
+        .card-box p {
+            color: #5a6e64;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+        .card-box:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 40px -15px rgba(0,0,0,0.2);
+            border-color: #66c88c;
+        }
+        .card-box:hover i {
+            background: #66c88c;
+            color: white;
+            transform: scale(1.02);
+        }
+        .special-card {
+            background: #1a3a2c;
+            color: white;
+        }
+        .special-card h2, .special-card p {
+            color: white;
+        }
+        .special-card i {
+            background: #2e5a44;
+            color: #c6ffd6;
+        }
+
+        /* Main section */
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            padding: 60px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        main div {
+            flex: 1;
+            min-width: 280px;
+        }
+        main h2 {
+            color: #2c7a4d;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        main h3 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 700;
+            margin: 15px 0 25px 0;
+            background: linear-gradient(135deg, #1e2f28, #2c7a4d);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        main p {
+            color: #4b5b53;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        main img {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 40px;
+            box-shadow: 0 25px 40px -15px rgba(0,0,0,0.2);
+            transition: transform 0.4s;
+        }
+        main img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Why it matters */
+        #sec1 {
+            background: #f8faf7;
+            text-align: center;
+            padding: 90px 5%;
+        }
+        #sec1 h2 {
+            color: #2c7a4d;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+        #sec1 > p {
+            max-width: 680px;
+            margin: 20px auto 50px auto;
+            color: #3a5446;
+            font-size: 1.1rem;
+        }
+        #features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        .feature-card {
+            width: 300px;
+            border-radius: 28px;
+            background: white;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.15);
+        }
+        .feature-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            transition: 0.4s;
+        }
+        .feature-overlay {
+            background: linear-gradient(120deg, #1b4d3a, #0f6b42);
+            padding: 20px 20px;
+            color: white;
+            text-align: left;
+        }
+        .feature-overlay h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .feature-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Services section */
+        #sec2 {
+            padding: 90px 5%;
+            background: white;
+        }
+        #sec2 h2 {
+            text-align: center;
+            color: #2c7a4d;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 60px;
+        }
+        #services {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            flex: 1;
+            min-width: 280px;
+        }
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #fefefe;
+            padding: 10px 20px;
+            border-radius: 60px;
+            transition: 0.25s;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.02);
+            border: 1px solid #e2efe6;
+        }
+        .service-item.reverse {
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+        .service-icon {
+            background: #f0f9f2;
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            border: 1px solid #c8e6d5;
+        }
+        .service-icon i {
+            font-size: 2rem;
+            color: #2c7a4d;
+            transition: 0.2s;
+        }
+        .service-item:hover .service-icon {
+            background: #2c7a4d;
+        }
+        .service-item:hover .service-icon i {
+            color: white;
+        }
+        .service-text h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1f382d;
+        }
+        .service-text p {
+            color: #617a6b;
+            max-width: 260px;
+            font-size: 0.9rem;
+        }
+        .service-item.reverse .service-text {
+            text-align: left;
+        }
+        #services img {
+            max-width: 320px;
+            width: 100%;  
+            transition: 0.3s;
+        }
+     
+
+        /* Footer */
+        footer {
+            background: #0a1913;
+            color: #cdedd9;
+            text-align: center;
+            padding: 70px 20px;
+        }
+        footer i {
+            font-size: 2rem;
+            background: #2c7a4d;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            transition: 0.25s;
+            cursor: pointer;
+            padding-top: 20px;
+        }
+        footer i:hover {
+            background: white;
+            color: #2c7a4d;
+            transform: scale(1.05);
+        }
+        footer p {
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+
+        /* Responsive touches */
+        @media (max-width: 900px) {
+            nav ul {
+                gap: 1rem;
+            }
+            nav a {
+                font-size: 0.85rem;
+                padding: 5px 8px;
+            }
+            #logo h1 {
+                font-size: 1.3rem;
+            }
+            header p {
+                margin-left: 5%;
+                font-size: 2.5rem;
+            }
+            .service-item {
+                flex-wrap: wrap;
+                justify-content: center;
+                text-align: center;
+                border-radius: 32px;
+                padding: 20px;
+            }
+            .service-item.reverse {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .service-text p {
+                max-width: 100%;
+            }
+        }
+        @media (max-width: 600px) {
+            nav {
+                padding: 0 20px;
+            }
+            .card-box {
+                width: 280px;
+            }
+            main h3 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Micro-interactions */
+        .btn-glow {
+            transition: all 0.2s;
+        }
+        [class*="card-box"]:active {
+            transform: scale(0.98);
+        }
+        .feature-card {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <header>
+            <nav>
+                <div id="logo">
+                    <img src="images/logo.png" alt="HealthClick Logo">
+                    <h1>Health <b>Click.</b></h1>
+                </div>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="Diseasepage/index.html">Disease</a></li>
+                    <li><a href="Electronicpage/index.html">Electronics</a></li>
+                    <li><a href="Test/index.html">Test</a></li>
+                </ul>
+            </nav>
+            <p><b>TRANSFORMING</b><br>MEDICINE THROUGH<br>TECHNOLOGY</p>
+        </header>
+
+        <div id="boxes">
+            <div class="card-box">
+                <i class="fas fa-globe-asia"></i>
+                <h2>Global Impact</h2>
+                <p>Revolutionizing healthcare accessibility across continents with smart digital solutions.</p>
+            </div>
+            <div class="card-box special-card">
+                <i class="fas fa-heartbeat"></i>
+                <h2>AI Diagnostics</h2>
+                <p>Advanced machine learning models for early detection and personalized treatment plans.</p>
+            </div>
+            <div class="card-box">
+                <i class="fas fa-microchip"></i>
+                <h2>MedTech</h2>
+                <p>State-of-the-art electronic medical devices integrated with real-time analytics.</p>
+            </div>
+        </div>
+
+        <main>
+            <div>
+                <h2>Our Project</h2>
+                <h3>Awesome Features</h3>
+                <p>Experience a new era of digital health: remote monitoring, predictive algorithms, and seamless telemedicine. Our platform merges cutting-edge research with intuitive design to empower both patients and professionals.</p>
+                <br>
+                <p style="font-size: 0.95rem; border-left: 3px solid #66c88c; padding-left: 18px;">✓ FDA-cleared modules &nbsp;&nbsp; ✓ Real-time data insights</p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Medical device concept">
+        </main>
+
+        <section id="sec1">
+            <h2>Why it matters</h2>
+            <p>Healthcare is evolving — we’re building the bridge between technology and compassionate medicine.</p>
+            <div id="features">
+                <div class="feature-card">
+                    <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="feature-overlay">
+                        <h3>Predictive Care</h3>
+                        <p>AI models anticipate disease progression with 94% accuracy, enabling preemptive intervention.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="feature-overlay">
+                        <h3>Virtual Clinics</h3>
+                        <p>Remote consultations and AI-assisted checkups reduce waiting times by 70%.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="feature-overlay">
+                        <h3>Wearable Integration</h3>
+                        <p>Syncs with smartwatches and biosensors for continuous health tracking & alerts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec2">
+            <h2>Services we offer</h2>
+            <div id="services">
+                <div class="service-list">
+                    <div class="service-item">
+                        <div class="service-icon"><i class="fas fa-microscope"></i></div>
+                        <div class="service-text">
+                            <h3>Digital Pathology</h3>
+                            <p>AI-enhanced imaging and fast second opinions, powered by global expert network.</p>
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon"><i class="fas fa-tablet-alt"></i></div>
+                        <div class="service-text">
+                            <h3>mHealth Solutions</h3>
+                            <p>Mobile apps for medication reminders, symptom checking & telepsychiatry.</p>
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon"><i class="fas fa-database"></i></div>
+                        <div class="service-text">
+                            <h3>Health Data Security</h3>
+                            <p>Blockchain-encrypted medical records with full patient ownership & GDPR compliance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <img src="images/brain.jpeg" alt="Health technology visual">
+
+                <div class="service-list">
+                    <div class="service-item reverse">
+                        <div class="service-icon"><i class="fas fa-robot"></i></div>
+                        <div class="service-text">
+                            <h3>Surgical Assist</h3>
+                            <p>Robotic guidance and 3D planning for minimally invasive procedures.</p>
+                        </div>
+                    </div>
+                    <div class="service-item reverse">
+                        <div class="service-icon"><i class="fas fa-brain"></i></div>
+                        <div class="service-text">
+                            <h3>Neural Analytics</h3>
+                            <p>EEG & cognitive tracking to detect early neurological disorders.</p>
+                        </div>
+                    </div>
+                    <div class="service-item reverse">
+                        <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="service-text">
+                            <h3>Population Health</h3>
+                            <p>Real-time dashboards for hospitals, predicting outbreaks & resource allocation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <i class="fa-solid fa-envelope"></i>
+            <p>healthclick@medtech.com</p>
+            <p style="font-size: 0.8rem; margin-top: 20px; opacity: 0.6;">© 2026 HealthClick — innovation for life</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scroll for navigation links (optional)
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+                else if(targetId && targetId !== '#') {
+                    const element = document.querySelector(targetId);
+                    if(element) {
+                        e.preventDefault();
+                        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // Sticky nav transition enhancement
+        const navBar = document.querySelector('nav');
+        const hero = document.querySelector('header');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    document.body.classList.add('scrolled');
+                } else {
+                    document.body.classList.remove('scrolled');
+                }
+            });
+        }, { threshold: 0.1 });
+        if(hero) observer.observe(hero);
+
+        // Small parallax effect on hero text
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const heroText = document.querySelector('header p');
+            if(heroText && scrollY < window.innerHeight) {
+                heroText.style.transform = `translateY(${scrollY * 0.2}px)`;
+                heroText.style.opacity = 1 - (scrollY * 0.002);
+            }
+        });
+
+        // Add subtle glow on interactive boxes
+        const cards = document.querySelectorAll('.card-box, .feature-card, .service-item');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transition = 'all 0.25s ease';
+            });
+        });
+
+        // Dynamic year for footer?
+        const footerText = document.querySelector('footer p:last-child');
+        if(footerText) {
+            const currentYear = new Date().getFullYear();
+            footerText.innerHTML = `© ${currentYear} HealthClick — innovation for life`;
+        }
+
+        // Lazy loading effect with intersection observer (just for fun)
+        const images = document.querySelectorAll('img');
+        const imgObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'scale(1)';
+                    imgObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        images.forEach(img => {
+            img.style.opacity = '0';
+            img.style.transform = 'scale(0.97)';
+            img.style.transition = 'opacity 0.5s, transform 0.5s';
+            imgObserver.observe(img);
+        });
+        // trigger after load
+        window.addEventListener('load', () => {
+            images.forEach(img => {
+                if(img.complete) {
+                    img.style.opacity = '1';
+                    img.style.transform = 'scale(1)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
